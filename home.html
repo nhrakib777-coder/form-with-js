@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <title>首页 - 我的站点</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="box">
+    <h2>欢迎 <span id="showUser"></span> 来到主页！</h2>
+    <p>当前时间：<span id="clock"></span></p>
+    <button id="logoutBtn">安全退出</button>
+  </div>
+  <script src="common.js"></script>
+  <script>
+    /* 首页独有脚本 */
+    checkLogin();                                    // 未登录直接踢回 404.html
+    document.getElementById('showUser').textContent = getUser();
+
+    /* 简单时钟 */
+    function tick() {
+      document.getElementById('clock').textContent = new Date().toLocaleString();
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    /* 退出 */
+    document.getElementById('logoutBtn').onclick = function () {
+      localStorage.removeItem('login');              // 清登录态
+      location.href = 'index.html';
+    };
+  </script>
+</body>
+
+</html>
