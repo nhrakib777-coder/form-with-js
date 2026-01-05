@@ -3,35 +3,35 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>登录 - 我的站点</title>
+  <title>user login</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
   <div class="box">
-    <h2>用户登录</h2>
-    <!-- 简单前端验证，实际可改成 AJAX -->
+    <h2>User Login</h2>
+    <!-- Simple front-end validation, which can actually be modified to AJAX -->
     <form id="loginForm">
-      <input type="text" id="user" placeholder="用户名" required>
-      <input type="password" id="pwd" placeholder="密码" required>
-      <button type="submit">登录</button>
+      <input type="text" id="user" placeholder="username" required>
+      <input type="password" id="pwd" placeholder="password" required>
+      <button type="submit">Sublit</button>
       <p id="msg"></p>
     </form>
   </div>
   <script src="common.js"></script>
   <script>
-    /* 登录页独有脚本 */
+    /* Login page unique script */
     document.getElementById('loginForm').addEventListener('submit', function (e) {
-      e.preventDefault();                       // 阻止表单默认提交
+      e.preventDefault();                       // Prevent form from being submitted by default
       const u = document.getElementById('user').value.trim();
       const p = document.getElementById('pwd').value.trim();
 
-      // 简单死数据验证，可替换为 AJAX 请求后台
+      // Simple dead data validation can be replaced with an AJAX request to the backend.
       if (u === 'admin' && p === '123456') {
-        saveLogin(u);                         // 记录登录状态（common.js）
-        location.href = 'home.html';          // 跳主页
+        saveLogin(u);                         // Login status（common.js）
+        location.href = 'home.html';          // Jump to homepage
       } else {
-        document.getElementById('msg').textContent = '账号或密码错误！';
+        document.getElementById('msg').textContent = 'Incorrect username or password!';
       }
     });
   </script>

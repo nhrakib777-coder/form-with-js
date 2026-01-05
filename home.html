@@ -3,32 +3,32 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>首页 - 我的站点</title>
+  <title>User login</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
   <div class="box">
-    <h2>欢迎 <span id="showUser"></span> 来到主页！</h2>
-    <p>当前时间：<span id="clock"></span></p>
-    <button id="logoutBtn">安全退出</button>
+    <h2>Welcome <span id="showUser"></span> to the homepage！</h2>
+    <p>Current time: <span id="clock"></span></p>
+    <button id="logoutBtn">Safe Exit</button>
   </div>
   <script src="common.js"></script>
   <script>
-    /* 首页独有脚本 */
-    checkLogin();                                    // 未登录直接踢回 404.html
+    /* Homepage exclusive script */
+    checkLogin();                                    // Kicked back if not logged in 404.html
     document.getElementById('showUser').textContent = getUser();
 
-    /* 简单时钟 */
+    /* Simple Clock */
     function tick() {
       document.getElementById('clock').textContent = new Date().toLocaleString();
     }
     tick();
     setInterval(tick, 1000);
 
-    /* 退出 */
+    /* quit */
     document.getElementById('logoutBtn').onclick = function () {
-      localStorage.removeItem('login');              // 清登录态
+      localStorage.removeItem('login');              // Clear login status
       location.href = 'index.html';
     };
   </script>
